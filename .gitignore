@@ -1,0 +1,28 @@
+# Database
+data/*.db
+
+# Go
+go/brewlogger
+*.exe
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.flaskenv
+
+# uv
+uv.lock

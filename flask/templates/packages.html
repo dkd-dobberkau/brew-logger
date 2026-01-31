@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Packages - Brew Logger{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">All Packages</h1>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Package</th>
+                    <th>Type</th>
+                    <th>Upgrade Count</th>
+                    <th>Last Upgraded</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pkg in packages %}
+                <tr>
+                    <td>
+                        <a href="/packages/{{ pkg.package_name }}" class="text-decoration-none">
+                            {{ pkg.package_name }}
+                        </a>
+                    </td>
+                    <td>
+                        <span class="{% if pkg.package_type == 'formula' %}package-formula{% else %}package-cask{% endif %}">
+                            {{ pkg.package_type }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge bg-secondary">{{ pkg.upgrade_count }}</span>
+                    </td>
+                    <td>
+                        {{ pkg.last_upgraded.strftime('%Y-%m-%d') if pkg.last_upgraded else '-' }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

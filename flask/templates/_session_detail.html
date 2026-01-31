@@ -1,0 +1,50 @@
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">
+            Session: {{ session.started_at.strftime('%Y-%m-%d %H:%M') }}
+            <small class="text-muted ms-2">{{ session.filename }}</small>
+        </h5>
+    </div>
+    <div class="card-body">
+        {% if session.completed_at %}
+        <p class="text-muted mb-3">
+            Duration: {{ ((session.completed_at - session.started_at).total_seconds() / 60)|round(1) }} minutes
+        </p>
+        {% endif %}
+
+        {% if upgrades %}
+        <table class="table table-sm">
+            <thead>
+                <tr>
+                    <th>Package</th>
+                    <th>Type</th>
+                    <th>Version Change</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for upgrade in upgrades %}
+                <tr>
+                    <td>
+                        <a href="/packages/{{ upgrade.package_name }}" class="text-decoration-none">
+                            {{ upgrade.package_name }}
+                        </a>
+                    </td>
+                    <td>
+                        <span class="{% if upgrade.package_type == 'formula' %}package-formula{% else %}package-cask{% endif %}">
+                            {{ upgrade.package_type }}
+                        </span>
+                    </td>
+                    <td>
+                        <code>{{ upgrade.old_version }}</code>
+                        <span class="version-arrow">&rarr;</span>
+                        <code>{{ upgrade.new_version }}</code>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No package upgrades in this session.</p>
+        {% endif %}
+    </div>
+</div>

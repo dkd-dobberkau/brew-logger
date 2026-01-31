@@ -1,0 +1,16 @@
+[project]
+name = "brew-logger-web"
+version = "0.1.0"
+description = "Web dashboard for Homebrew update logs"
+requires-python = ">=3.10"
+dependencies = [
+    "flask>=3.0.0",
+    "flask-sqlalchemy>=3.1.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+brew-logger-web = "app:create_app"
+
+[tool.uv]
+dev-dependencies = []
